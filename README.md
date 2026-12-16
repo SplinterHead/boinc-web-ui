@@ -50,3 +50,20 @@ While work is currently underway to create a simplified Docker image for this pr
   > `npm install`
 3. Run the frontend
   > `npm run serve`
+
+#### API URL
+
+By default, `npm run serve` connects to the Flask API above at
+`http://127.0.0.1:5000/v1`. This assumes the browser and the API run on
+the same machine.
+
+To use another address, set `VUE_APP_API_URL` in `.env.development.local`
+in the project root and restart the dev server. Include `/v1` without
+a trailing slash.
+
+```dotenv
+VUE_APP_API_URL=http://127.0.0.1:5059/v1
+```
+
+For production, set `VUE_APP_API_URL` before running `npm run build`.
+Vue CLI embeds it in the bundle. The local default only applies in development.
